@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-pending
+  namespace: ops-lab
+spec:
+  containers:
+    - name: app-pesada
+      image: nginx:alpine
+      resources:
+        requests:
+          # 64 CPUs is intentionally unrealistic for a local node.
+          cpu: "64"
+          memory: "128Gi"
